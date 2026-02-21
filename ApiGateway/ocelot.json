@@ -2,14 +2,51 @@
   "Routes": [
     {
       "UpstreamPathTemplate": "/api/orders",
-      "UpstreamHttpMethod": [ "Get", "Post" ],
-      "DownstreamScheme": "https",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamScheme": "http",
       "DownstreamHostAndPorts": [
         {
           "Host": "localhost",
-          "Port": 7146
+          "Port": 5246
         }
-      ]
+      ],
+      "DownstreamPathTemplate": "/api/orders"
+    },
+    {
+      "UpstreamPathTemplate": "/api/crete-order",
+      "UpstreamHttpMethod": [ "Post" ],
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5246
+        }
+      ],
+      "DownstreamPathTemplate": "/api/crete-order"
+    },
+    {
+      "UpstreamPathTemplate": "/api/products",
+      "UpstreamHttpMethod": [ "Get" ],
+      "DownstreamScheme": "http",
+      "DownstreamHostAndPorts": [
+        {
+          "Host": "localhost",
+          "Port": 5234
+        }
+      ],
+      "DownstreamPathTemplate": "/api/products"
+    },
+    {
+        "UpstreamPathTemplate": "/api/crete-product",
+        "UpstreamHttpMethod": [ "Post" ],
+        "DownstreamScheme": "http",
+        "DownstreamHostAndPorts": [
+            {
+            "Host": "localhost",
+            "Port": 5234
+            }
+        ],
+        "DownstreamPathTemplate": "/api/crete-product"
     }
   ],
   "GlobalConfiguration": {

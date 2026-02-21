@@ -1,6 +1,0 @@
-@OrderService.Api_HostAddress = https://localhost:7146
-
-GET {{OrderService.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
