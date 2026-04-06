@@ -1,18 +1,20 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿namespace OrderServiceSolution.Application.Interceptors;
+
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
-namespace OrderServiceSolution.Application.Interceptors;
-
 public class AuditInterceptor : SaveChangesInterceptor
 {
+    /// <inheritdoc/>
     public override InterceptionResult<int> SavingChanges(DbContextEventData eventData, InterceptionResult<int> result)
-    {        
+    {
         ProcessEntities(eventData.Context);
 
         return base.SavingChanges(eventData, result);
     }
-    
+
+    /// <inheritdoc/>
     public override ValueTask<InterceptionResult<int>> SavingChangesAsync(DbContextEventData eventData, InterceptionResult<int> result, CancellationToken cancellationToken = default)
     {
         ProcessEntities(eventData.Context);
@@ -22,11 +24,14 @@ public class AuditInterceptor : SaveChangesInterceptor
 
     private void ProcessEntities(DbContext? context)
     {
-        if (context == null) return;
+        if (context == null)
+        {
+            return;
+        }
 
         var entries = context.ChangeTracker.Entries<IAuditable>();
         var now = DateTime.UtcNow;
-        
+
         foreach (var entry in entries)
         {
             switch (entry.State)
@@ -38,24 +43,29 @@ public class AuditInterceptor : SaveChangesInterceptor
                     break;
                 case EntityState.Modified: 
                     if (!entry.Entity.IsDeleted)
+                    {
                         entry.Entity.UpdatedOn = now;
+                    }
+
                     break;
                 case EntityState.Deleted:
                     Delete(entry, now);
                     break;
             }
         }
-    }
 
-    private void Delete(EntityEntry<IAuditable> entry, DateTime now)
-    {
-        if (entry.Entity.IsDeleted)
+        return;
+
+        void Delete(EntityEntry<IAuditable> entry, DateTime now)
         {
-            entry.State = EntityState.Detached;
-            return;
+            if (entry.Entity.IsDeleted)
+            {
+                entry.State = EntityState.Detached;
+                return;
+            }
+            entry.State = EntityState.Modified;
+            entry.Entity.IsDeleted = true;
+            entry.Entity.UpdatedOn = now;
         }
-        entry.State = EntityState.Modified;
-        entry.Entity.IsDeleted = true;
-        entry.Entity.UpdatedOn = now;
     }
 }

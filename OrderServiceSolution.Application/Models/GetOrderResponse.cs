@@ -1,8 +1,13 @@
-﻿namespace OrderServiceSolution.Application.Models;
+﻿using OrderServiceSolution.Contracts.Enums;
+using OrderServiceSolution.Domain;
+
+namespace OrderServiceSolution.Application.Models;
 
 public class GetOrderResponse
 {
-    public Guid Id { get; set; }
-    public string? CustomerName { get; set; }
-    public decimal TotalAmount { get; set; }
+    public Guid Id { get; init; }
+    public Customer? Customer { get; init; }
+    public decimal TotalAmount { get; init; }
+    public OrderStatus Status { get; init; }
+    public List<Product> Products { get; init; } = [];
 }

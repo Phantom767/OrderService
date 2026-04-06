@@ -1,7 +1,5 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderService.Api", "OrderService.Api\OrderService.Api.csproj", "{59DD7A65-7A50-47BC-94CE-2BA595A949D9}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiGateway", "ApiGateway\ApiGateway.csproj", "{B930C2E5-771C-4699-BA60-6129F220D249}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "OrderServiceSolution", "OrderServiceSolution", "{EA42F350-0C05-4AD3-A274-11DED6FD30B7}"
@@ -10,7 +8,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderServiceSolution.Api", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderServiceSolution.Application", "OrderServiceSolution.Application\OrderServiceSolution.Application.csproj", "{F6F690A7-3593-4FA7-96F3-C63726554DB0}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderServiceSolution.Infrastucture", "OrderServiceSolution.Infrastucture\OrderServiceSolution.Infrastucture.csproj", "{F763CC0D-BA2C-466E-ADB4-193F6F9D051A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderServiceSolution.Infrastructure", "OrderServiceSolution.Infrastructure\OrderServiceSolution.Infrastructure.csproj", "{F763CC0D-BA2C-466E-ADB4-193F6F9D051A}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderServiceSolution.Domain", "OrderServiceSolution.Domain\OrderServiceSolution.Domain.csproj", "{80C3488E-C86E-4B55-8E18-E7DC9EECDEDC}"
 EndProject
@@ -18,12 +16,19 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderServiceSolution.Contra
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ApiGateway", "ApiGateway", "{B7AD2961-85CF-4567-9BB2-E8E9C9C52FE3}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ProductService.Api", "ProductService.Api\ProductService.Api.csproj", "{DD1F0FBD-DF39-4B23-B3FD-750EBF2FDA20}"
-EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "ProductService.Api", "ProductService.Api", "{E745529D-6835-4639-8D70-5E032DEE7896}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "build", "build", "{2CC52EB4-6CE4-4BDB-9D46-BCABB5689886}"
 	ProjectSection(SolutionItems) = preProject
-		Interfaces\IAuditableSoftDelete.cs = Interfaces\IAuditableSoftDelete.cs
+		DMMS.MS.CodeAnalysis.ruleset = DMMS.MS.CodeAnalysis.ruleset
+		stylecop.json = stylecop.json
 	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6F0510F4-64A0-4B23-876F-965A9A5E3078}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "DeliveryService", "DeliveryService", "{2551B52A-37E8-4327-918C-5086B8B16C1B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DeliveryService.Api", "DeliveryService.Api\DeliveryService.Api.csproj", "{94ED46E1-2DB1-4F70-96F6-4FF1D3B1F933}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Deliveryservice.Contracts", "Deliveryservice.Contracts\Deliveryservice.Contracts.csproj", "{6AABD3AC-2F4D-41DC-9A3B-51AB26E610AF}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -31,10 +36,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{59DD7A65-7A50-47BC-94CE-2BA595A949D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{59DD7A65-7A50-47BC-94CE-2BA595A949D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{59DD7A65-7A50-47BC-94CE-2BA595A949D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{59DD7A65-7A50-47BC-94CE-2BA595A949D9}.Release|Any CPU.Build.0 = Release|Any CPU
 		{B930C2E5-771C-4699-BA60-6129F220D249}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{B930C2E5-771C-4699-BA60-6129F220D249}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B930C2E5-771C-4699-BA60-6129F220D249}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -59,10 +60,14 @@ Global
 		{C2D42059-C91E-432A-BD64-B15FA40BF2D6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C2D42059-C91E-432A-BD64-B15FA40BF2D6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C2D42059-C91E-432A-BD64-B15FA40BF2D6}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DD1F0FBD-DF39-4B23-B3FD-750EBF2FDA20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DD1F0FBD-DF39-4B23-B3FD-750EBF2FDA20}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DD1F0FBD-DF39-4B23-B3FD-750EBF2FDA20}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DD1F0FBD-DF39-4B23-B3FD-750EBF2FDA20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{94ED46E1-2DB1-4F70-96F6-4FF1D3B1F933}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{94ED46E1-2DB1-4F70-96F6-4FF1D3B1F933}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{94ED46E1-2DB1-4F70-96F6-4FF1D3B1F933}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{94ED46E1-2DB1-4F70-96F6-4FF1D3B1F933}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6AABD3AC-2F4D-41DC-9A3B-51AB26E610AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AABD3AC-2F4D-41DC-9A3B-51AB26E610AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AABD3AC-2F4D-41DC-9A3B-51AB26E610AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AABD3AC-2F4D-41DC-9A3B-51AB26E610AF}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{4EE0904C-8B45-4F4C-BA6C-5ED52BC41E56} = {EA42F350-0C05-4AD3-A274-11DED6FD30B7}
@@ -71,6 +76,10 @@ Global
 		{80C3488E-C86E-4B55-8E18-E7DC9EECDEDC} = {EA42F350-0C05-4AD3-A274-11DED6FD30B7}
 		{C2D42059-C91E-432A-BD64-B15FA40BF2D6} = {EA42F350-0C05-4AD3-A274-11DED6FD30B7}
 		{B930C2E5-771C-4699-BA60-6129F220D249} = {B7AD2961-85CF-4567-9BB2-E8E9C9C52FE3}
-		{DD1F0FBD-DF39-4B23-B3FD-750EBF2FDA20} = {E745529D-6835-4639-8D70-5E032DEE7896}
+		{B7AD2961-85CF-4567-9BB2-E8E9C9C52FE3} = {6F0510F4-64A0-4B23-876F-965A9A5E3078}
+		{EA42F350-0C05-4AD3-A274-11DED6FD30B7} = {6F0510F4-64A0-4B23-876F-965A9A5E3078}
+		{2551B52A-37E8-4327-918C-5086B8B16C1B} = {6F0510F4-64A0-4B23-876F-965A9A5E3078}
+		{94ED46E1-2DB1-4F70-96F6-4FF1D3B1F933} = {2551B52A-37E8-4327-918C-5086B8B16C1B}
+		{6AABD3AC-2F4D-41DC-9A3B-51AB26E610AF} = {2551B52A-37E8-4327-918C-5086B8B16C1B}
 	EndGlobalSection
 EndGlobal

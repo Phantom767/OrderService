@@ -2,7 +2,7 @@
 
 public interface IAuditable
 {
-    DateTime CreatedOn { get; set; }
-    DateTime? UpdatedOn { get; set; }
-    bool IsDeleted { get; set; }
+    public DateTime CreatedOn { set; }
+    public DateTime? UpdatedOn { set; }
+    public bool IsDeleted { get; set; }
 }

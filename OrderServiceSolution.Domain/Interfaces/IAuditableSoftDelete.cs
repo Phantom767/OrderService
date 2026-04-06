@@ -2,9 +2,9 @@
 
 public interface IAuditableSoftDelete
 {
-    bool IsDeleted { get; set; }
+    public bool IsDeleted { get; set; }
     
-    Guid? DeletedBy { get; set; }
+    public Guid? DeletedBy { get; set; }
     
-    DateTime? DeletedAt { get; set; }
+    public DateTime? DeletedAt { get; set; }
 }

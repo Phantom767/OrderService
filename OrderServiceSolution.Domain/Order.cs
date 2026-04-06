@@ -5,10 +5,11 @@ namespace OrderServiceSolution.Domain;
 
 public class Order : Dictionary, ITimeAuditable
 {
-    public new Guid Id { get; init; }
-    public string? CustomerName { get; set; }
     public decimal TotalAmount { get; set; }
     public OrderStatus Status { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime UpdatedAt { get; set; }
+    public Customer? Customer { get; init; }
+    public Guid CustomerId { get; init; }
+    public List<Product> Products { get; init; } = [];
 }

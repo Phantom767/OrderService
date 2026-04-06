@@ -9,12 +9,17 @@ public class OrderConfiguration : IEntityTypeConfiguration<Order>
     public void Configure(EntityTypeBuilder<Order> builder)
     {
         builder.HasKey(x => x.Id);
-        
-        builder.Property(x => x.CustomerName)
-            .HasMaxLength(100)
-            .IsRequired();
+
+        builder.HasOne(x => x.Customer)
+            .WithMany()
+            .HasForeignKey(x => x.CustomerId);
+
+        builder.HasMany(x => x.Products)
+            .WithMany();
         
         builder.Property(x => x.TotalAmount)
             .HasPrecision(18, 2);
+        
+        builder.Property(x => x.Status);
     }
 }
