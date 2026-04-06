@@ -1,7 +1,6 @@
 ﻿namespace OrderServiceSolution.Api.Controllers;
 
 using AutoMapper;
-using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using OrderServiceSolution.Api.Services;
 using OrderServiceSolution.Application.Models;
@@ -17,22 +16,18 @@ public class OrdersController : ControllerBase
 {
     private readonly IMapper _mapper;
     private readonly IOrderService _orderService;
-    private readonly IPublishEndpoint _publishEndpoint;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="OrdersController"/> class.
     /// </summary>
     /// <param name="mapper">.</param>
     /// <param name="orderService">a.</param>
-    /// <param name="publishEndpoint">d.</param>
     public OrdersController(
         IMapper mapper,
-        IOrderService orderService,
-        IPublishEndpoint publishEndpoint)
+        IOrderService orderService)
     {
         _mapper = mapper ?? throw new ArgumentNullException(nameof(mapper));
         _orderService = orderService ?? throw new ArgumentNullException(nameof(orderService));
-        _publishEndpoint = publishEndpoint ?? throw new ArgumentNullException(nameof(publishEndpoint));
     }
 
     /// <summary>
